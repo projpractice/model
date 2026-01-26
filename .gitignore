@@ -4,3 +4,6 @@ model
 .venv
 .idea
 __pycache__
+venv
+dog-muzzle-3
+yolo26n.pt

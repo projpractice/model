@@ -16,7 +16,7 @@ def parse_args():
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--epochs", type=int, default=80)
     p.add_argument("--batch", type=int, default=16)
-    p.add_argument("--device", default="cpu", help='GPU id (e.g. "0") or "cpu"')
+    p.add_argument("--device", default="cuda", help='GPU id (e.g. "0") or "cpu"')
     p.add_argument("--project_dir", default="runs_dog_muzzle", help="куда складывать результаты")
     p.add_argument("--name", default="finetune", help="имя прогона")
     p.add_argument("--patience", type=int, default=20)
@@ -38,7 +38,6 @@ def main():
         .project(args.project)
         .version(args.version)
         .download(args.format)
-        .location("data")
     )
 
     data_yaml = os.path.join(dataset.location, "data.yaml")
@@ -79,9 +78,7 @@ def main():
 
 
     print("[DONE] Training finished.")
-    return results
 
 
 if __name__ == "__main__":
-    results = main()
-    print(results)
+    main()
