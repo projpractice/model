@@ -59,7 +59,24 @@ def main():
         name=args.name,
         pretrained=True,
         verbose=True,
+
+        lr0=0.002,
+        lrf=0.01,
+
+        mosaic=0.0,
+        mixup=0.0,
+        copy_paste=0.0,
+        degrees=0.0,
+        translate=0.05,
+        scale=0.3,
+        shear=0.0,
+        perspective=0.0,
+        hsv_h=0.01,
+        hsv_s=0.4,
+        hsv_v=0.4,
+        fliplr=0.5,
     )
+
     print("[OK] Training finished.", results_train)
 
     results_test = model.val(
