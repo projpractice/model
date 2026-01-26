@@ -18,7 +18,7 @@ def parse_args():
     p.add_argument("--batch", type=int, default=16)
     p.add_argument("--device", default="cuda", help='GPU id (e.g. "0") or "cpu"')
     p.add_argument("--project_dir", default="runs_dog_muzzle", help="куда складывать результаты")
-    p.add_argument("--name", default="finetune", help="имя прогона")
+    p.add_argument("--name", default="finetune_sec", help="имя прогона")
     p.add_argument("--patience", type=int, default=20)
     return p.parse_args()
 
